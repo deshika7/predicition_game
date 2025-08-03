@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Toss Predictor</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 100px auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        button {
+            padding: 12px 30px;
+            margin: 10px;
+            font-size: 1rem;
+            color: #fff;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .result, .score {
+            margin-top: 20px;
+            font-size: 1.4rem;
+            color: #444;
+        }
+
+        .coin {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f7e9c4, #e7c964);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .animate {
+            animation: spin 1s ease-in-out;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotateY(0deg);
+            }
+            50% {
+                transform: rotateY(180deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Coin Toss Predictor</h1>
+        <p>Choose Heads or Tails:</p>
+        <button onclick="playGame('heads')">Heads</button>
+        <button onclick="playGame('tails')">Tails</button>
+
+        <div class="coin" id="coin">?</div>
+        <div class="result" id="result"></div>
+        <div class="score" id="score">Score: 0</div>
+    </div>
+
+    <script>
+        let score = 0;
+
+        function playGame(playerChoice) {
+            const tossResult = Math.random() < 0.5 ? 'heads' : 'tails';
+            const coinDiv = document.getElementById('coin');
+            const resultDiv = document.getElementById('result');
+            const scoreDiv = document.getElementById('score');
+
+            // Animate the coin flip
+            coinDiv.classList.add('animate');
+            setTimeout(() => {
+                coinDiv.classList.remove('animate');
+
+                // Set the coin face
+                coinDiv.textContent = tossResult === 'heads' ? 'H' : 'T';
+
+                // Check the result
+                if (playerChoice === tossResult) {
+                    score++;
+                    resultDiv.innerHTML = `🎉 You guessed <strong>${playerChoice}</strong>, and it was <strong>${tossResult}</strong>! You won!`;
+                } else {
+                    resultDiv.innerHTML = `😞 You guessed <strong>${playerChoice}</strong>, but it was <strong>${tossResult}</strong>. You lost!`;
+                }
+
+                // Update the score
+                scoreDiv.innerHTML = `Score: ${score}`;
+            }, 1000); // Match the duration of the animation
+        }
+    </script>
+</body>
+</html>
